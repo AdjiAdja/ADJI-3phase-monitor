@@ -1,0 +1,42 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: firmware
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Uji logika di PC
+        run: g++ -std=c++17 -Wall -Wextra -Werror -Ilib/adji_core/src test/test_core.cpp -o /tmp/t && /tmp/t
+      - name: Kompilasi ESP32-C3
+        run: pip install platformio && pio run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: firmware/.pio/build/c3-supermini/*.bin
+  hardware:
+    runs-on: ubuntu-latest
+    container:
+      image: kicad/kicad:9.0
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+      - name: ERC
+        run: kicad-cli sch erc --severity-error --exit-code-violations -o erc.rpt hardware/kicad/pzem3ph-150a.kicad_sch
+      # Papan dibuat di KiCad 7. Laporan DRC dari versi 9 disimpan untuk dibaca, tidak menggagalkan CI.
+      - name: DRC
+        run: kicad-cli pcb drc --severity-error -o drc.rpt hardware/kicad/pzem3ph-150a.kicad_pcb
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kicad-reports
+          path: "*.rpt"
