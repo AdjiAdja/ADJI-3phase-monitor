@@ -47,3 +47,7 @@ Done: schematic (ERC 0 errors), 2-layer PCB (0 DRC clearance violations), firmwa
 Next: assembly and 5 V bring-up, mains testing and calibration, Grafana dashboard, RS485 Modbus RTU, OTA updates and MQTT over TLS.
 
 Component shapes in the 3D images are illustrative. Component positions, traces and board size come from the KiCad files.
+
+## License
+
+Firmware is under [MIT](firmware/LICENSE). Hardware design and documentation are under [CERN-OHL-P-2.0](hardware/LICENSE). The ADJI name and logo are not included, see [LICENSE.md](LICENSE.md).

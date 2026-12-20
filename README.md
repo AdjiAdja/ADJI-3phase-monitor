@@ -81,3 +81,7 @@ Sambungkan HP ke WiFi `ADJI-<id-alat>` (password tampil di OLED), lalu buka `htt
 <p align="center"><img src="docs/img/3d-mains.jpg" alt="Sisi terminal mains" width="49%"> <img src="docs/img/3d-esp32.jpg" alt="Sisi ESP32-C3" width="49%"></p>
 
 Bentuk komponen di gambar 3D adalah ilustrasi. Posisi komponen, jalur, dan ukuran papan berasal dari file KiCad.
+
+## Lisensi
+
+Firmware memakai [MIT](firmware/LICENSE). Desain perangkat keras dan dokumentasi memakai [CERN-OHL-P-2.0](hardware/LICENSE). Nama dan logo ADJI tidak termasuk, lihat [LICENSE.md](LICENSE.md).
