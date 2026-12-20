@@ -1,0 +1,9 @@
+.pio/
+.vscode/
+*.kicad_prl
+*-backups/
+*-bak
+fp-info-cache
+_autosave-*
+~*.lck
+.DS_Store

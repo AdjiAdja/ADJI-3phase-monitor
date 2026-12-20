@@ -1,0 +1,49 @@
+<p align="center"><img src="docs/img/banner.png" alt="ADJI 3-Phase Power Monitor 150 A" width="100%"></p>
+
+<p align="center"><a href="README.md">Bahasa Indonesia</a> · <b>English</b></p>
+
+A 220/380 V three-phase power monitor rated for **150 A per phase**, from schematic and PCB to firmware. One ESP32-C3 reads three PZEM-004T modules, shows the data on an OLED and a local web page, and publishes it over MQTT.
+
+<p align="center"><img src="docs/img/board-3d.gif" alt="Rev A board rotating" width="720"></p>
+
+> [!CAUTION]
+> This project handles 220/380 V mains. Rev A is a prototype that has **not been physically tested**. It is not a protection device or a billing meter.
+
+## Features
+
+- **Per phase and total:** voltage, current, power, energy, frequency and power factor.
+- **Alarms:** lost phase, voltage out of range and overload, raised after about 6 seconds.
+- **Energy never runs backwards:** the count survives PZEM register rollover and power cuts.
+- **Browser setup:** WiFi, MQTT, CT factor, alarm limits and PZEM addresses, with no reflashing.
+- **Unique password per device:** there is no default password.
+- **Isolation on the PCB:** at least 8 mm between the mains and 5 V sides.
+
+## How 150 A fits a 100 A sensor
+
+A 200/5 A current transformer divides the current by 40. Its secondary wire passes 4 times through the PZEM's own CT, which gives a final factor of 10. A 150 A load reads as 15 A, and load current never crosses the board.
+
+## Quick start
+
+```bash
+cd firmware
+pip install platformio
+pio run -t upload
+```
+
+Join the `ADJI-<device-id>` WiFi network (the password appears on the OLED) and open `http://192.168.4.1`.
+
+## Repository
+
+| Folder | Contents |
+| --- | --- |
+| [`hardware`](hardware) | KiCad project, Gerbers, schematic PDF and BOM |
+| [`firmware`](firmware) | PlatformIO firmware and host-side logic tests |
+| [`docs`](docs) | Installation, MQTT format, PRD and an interactive 3D model (in Indonesian) |
+
+## Status
+
+Done: schematic (ERC 0 errors), 2-layer PCB (0 DRC clearance violations), firmware 0.1.0 (compiles, 25 logic checks pass).
+
+Next: assembly and 5 V bring-up, mains testing and calibration, Grafana dashboard, RS485 Modbus RTU, OTA updates and MQTT over TLS.
+
+Component shapes in the 3D images are illustrative. Component positions, traces and board size come from the KiCad files.
