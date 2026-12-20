@@ -1,0 +1,176 @@
+{
+ "board": {
+  "design_settings": {
+   "defaults": {},
+   "rules": {
+    "min_clearance": 0.2,
+    "min_copper_edge_clearance": 0.5,
+    "min_hole_to_hole": 0.25,
+    "min_track_width": 0.2,
+    "min_via_diameter": 0.5,
+    "min_through_hole_diameter": 0.3
+   }
+  }
+ },
+ "meta": {
+  "filename": "pzem3ph-150a.kicad_pro",
+  "version": 1
+ },
+ "net_settings": {
+  "classes": [
+   {
+    "bus_width": 12,
+    "clearance": 0.3,
+    "diff_pair_gap": 0.25,
+    "diff_pair_via_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "line_style": 0,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "name": "Default",
+    "pcb_color": "rgba(0, 0, 0, 0.000)",
+    "schematic_color": "rgba(0, 0, 0, 0.000)",
+    "track_width": 0.4,
+    "via_diameter": 1.0,
+    "via_drill": 0.5,
+    "wire_width": 6
+   },
+   {
+    "bus_width": 12,
+    "clearance": 0.3,
+    "diff_pair_gap": 0.25,
+    "diff_pair_via_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "line_style": 0,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "name": "Power5V",
+    "pcb_color": "rgba(0, 0, 0, 0.000)",
+    "schematic_color": "rgba(0, 0, 0, 0.000)",
+    "track_width": 0.8,
+    "via_diameter": 1.2,
+    "via_drill": 0.6,
+    "wire_width": 6
+   },
+   {
+    "bus_width": 12,
+    "clearance": 2.5,
+    "diff_pair_gap": 0.25,
+    "diff_pair_via_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "line_style": 0,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "name": "Mains",
+    "pcb_color": "rgba(0, 0, 0, 0.000)",
+    "schematic_color": "rgba(0, 0, 0, 0.000)",
+    "track_width": 1.5,
+    "via_diameter": 2.0,
+    "via_drill": 0.9,
+    "wire_width": 6
+   }
+  ],
+  "meta": {
+   "version": 3
+  },
+  "net_colors": null,
+  "netclass_assignments": null,
+  "netclass_patterns": [
+   {
+    "netclass": "Mains",
+    "pattern": "L1"
+   },
+   {
+    "netclass": "Mains",
+    "pattern": "/L1"
+   },
+   {
+    "netclass": "Mains",
+    "pattern": "L2"
+   },
+   {
+    "netclass": "Mains",
+    "pattern": "/L2"
+   },
+   {
+    "netclass": "Mains",
+    "pattern": "L3"
+   },
+   {
+    "netclass": "Mains",
+    "pattern": "/L3"
+   },
+   {
+    "netclass": "Mains",
+    "pattern": "N"
+   },
+   {
+    "netclass": "Mains",
+    "pattern": "/N"
+   },
+   {
+    "netclass": "Mains",
+    "pattern": "L1_F"
+   },
+   {
+    "netclass": "Mains",
+    "pattern": "/L1_F"
+   },
+   {
+    "netclass": "Mains",
+    "pattern": "L2_F"
+   },
+   {
+    "netclass": "Mains",
+    "pattern": "/L2_F"
+   },
+   {
+    "netclass": "Mains",
+    "pattern": "L3_F"
+   },
+   {
+    "netclass": "Mains",
+    "pattern": "/L3_F"
+   },
+   {
+    "netclass": "Mains",
+    "pattern": "L1_PSU"
+   },
+   {
+    "netclass": "Mains",
+    "pattern": "/L1_PSU"
+   },
+   {
+    "netclass": "Power5V",
+    "pattern": "+5V"
+   },
+   {
+    "netclass": "Power5V",
+    "pattern": "/5V_PSU"
+   },
+   {
+    "netclass": "Power5V",
+    "pattern": "/5V_AUX"
+   },
+   {
+    "netclass": "Power5V",
+    "pattern": "GND"
+   },
+   {
+    "netclass": "Power5V",
+    "pattern": "+3V3"
+   }
+  ]
+ },
+ "schematic": {
+  "legacy_lib_dir": "",
+  "legacy_lib_list": []
+ },
+ "sheets": [
+  [
+   "3259d9f9-4993-5e66-9661-66e894b9c082",
+   ""
+  ]
+ ],
+ "text_variables": {}
+}

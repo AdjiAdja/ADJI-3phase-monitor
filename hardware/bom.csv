@@ -1,0 +1,35 @@
+﻿Kelompok,Ref,Qty,Komponen,Spesifikasi,Footprint
+Sisi mains dan catu daya,J1,1,Terminal block 4 pin,"300 V atau lebih, 10 A","Pitch 7,62 mm"
+Sisi mains dan catu daya,"J2, J3, J4",3,Terminal block 2 pin,"300 V atau lebih, 10 A","Pitch 7,62 mm"
+Sisi mains dan catu daya,"F1, F2, F3",3,Rumah fuse PCB,Untuk fuse 5 × 20 mm,"Pitch 22,6 mm"
+Sisi mains dan catu daya,"RV1, RV2, RV3",3,Varistor 10D561K,"350 V AC, diameter 10 mm","Pitch 7,5 mm"
+Sisi mains dan catu daya,TH1,1,NTC 10D-9,10 Ω pada 25 °C,"Pitch 7,5 mm"
+Sisi mains dan catu daya,C1,1,Kapasitor film X2,100 nF 275 V AC,Pitch 15 mm
+Sisi mains dan catu daya,PS1,1,HLK-PM01,"5 V 600 mA, terisolasi",Modul 34 × 20 mm
+Pengendali dan semikonduktor,U1,1,ESP32-C3 SuperMini,2 × 8 pin,"Jarak baris 15,24 mm"
+Pengendali dan semikonduktor,Q1,1,Transistor 2N3904,"NPN, urutan kaki E-B-C","TO-92, pitch 2,54 mm"
+Pengendali dan semikonduktor,D1 sampai D5,5,Dioda Schottky 1N5819,40 V 1 A,"DO-41, pitch 10,16 mm"
+Pengendali dan semikonduktor,D6,1,LED 3 mm hijau,Indikator daya,"Pitch 2,54 mm"
+Pengendali dan semikonduktor,D7,1,LED 3 mm merah,Indikator status,"Pitch 2,54 mm"
+Komponen pasif,C2,1,Elko,470 µF 16 V,"Diameter 10 mm, pitch 5 mm"
+Komponen pasif,"C3, C4",2,Kapasitor keramik,100 nF 50 V,Pitch 5 mm
+Komponen pasif,R1,1,"Resistor 4,7 kΩ",1/4 W,"Pitch 10,16 mm"
+Komponen pasif,R3,1,"Resistor 2,2 kΩ",1/4 W,"Pitch 10,16 mm"
+Komponen pasif,"R4, R5",2,Resistor 10 kΩ,1/4 W,"Pitch 10,16 mm"
+Komponen pasif,"R6, R7",2,Resistor 1 kΩ,1/4 W,"Pitch 10,16 mm"
+Konektor dan tombol tegangan rendah,J5,1,Terminal block 2 pin,KF301 atau setara,"Pitch 5,08 mm"
+Konektor dan tombol tegangan rendah,"J6, J7, J8",3,JST XH 4 pin,"Tegak, B4B-XH-A","Pitch 2,5 mm"
+Konektor dan tombol tegangan rendah,"J9, J11",2,Header female 1 × 4,Tegak,"Pitch 2,54 mm"
+Konektor dan tombol tegangan rendah,J10,1,Header female 1 × 5,Tegak,"Pitch 2,54 mm"
+Konektor dan tombol tegangan rendah,SW1,1,Tactile switch 4 pin,6 × 6 mm,"6,5 × 4,5 mm"
+Di luar papan,,1,PCB Rev A,"100 × 100 mm, 2 layer",
+Di luar papan,,3,PZEM-004T v3 100 A,Termasuk CT bawaan,
+Di luar papan,,3,CT 200/5 A,"Kelas 0,5 atau 1, lubang sesuai kabel beban",
+Di luar papan,,1,MCB 3P+N 2 A,Kapasitas putus sesuai panel,
+Di luar papan,,3,Fuse 5 × 20 mm,"T500 mA 250 V, keramik, siapkan cadangan",
+Di luar papan,,3,Kabel JST XH 4 pin,Ke PZEM,
+Di luar papan,,2,Header female 1 × 8,Dudukan U1,
+Di luar papan,,4,Spacer dan baut M3 nilon,Tinggi 10 mm,
+Di luar papan,,1,Kotak plastik,"Tahan api, muat papan dan 3 PZEM",
+Di luar papan,,1,"OLED I2C 0,96 inci",Opsional,
+Di luar papan,,1,"Modul RS485 3,3 V","Opsional, arah otomatis",
