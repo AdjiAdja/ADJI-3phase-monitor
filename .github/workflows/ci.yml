@@ -31,10 +31,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: ERC
-        run: kicad-cli sch erc --severity-error --exit-code-violations -o erc.rpt hardware/kicad/pzem3ph-150a.kicad_sch
+        run: kicad-cli sch erc --severity-error --exit-code-violations -o erc.rpt hardware/kicad/pzem3ph-150a.kicad_sch; s=$?; cat erc.rpt; exit $s
       # Papan dibuat di KiCad 7. Laporan DRC dari versi 9 disimpan untuk dibaca, tidak menggagalkan CI.
       - name: DRC
-        run: kicad-cli pcb drc --severity-error -o drc.rpt hardware/kicad/pzem3ph-150a.kicad_pcb
+        run: kicad-cli pcb drc --severity-error -o drc.rpt hardware/kicad/pzem3ph-150a.kicad_pcb && cat drc.rpt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
