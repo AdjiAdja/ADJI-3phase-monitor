@@ -1,14 +1,16 @@
-# PRD dan Spesifikasi Teknis: ADJI Monitoring 3 Fasa 150 A
+# PRD dan Spesifikasi Teknis: Fieldline PM3-150
+
+Arci Instruments Fieldline PM3-150, monitor listrik 3 fasa 150 A. Perangkat keras Rev B, firmware 0.1.1.
 
 Diperbarui 20 Desember 2026
 
 ## Ringkasan
 
-Alat ini memantau listrik 3 fasa sampai 150 A per fasa dengan satu ESP32-C3 SuperMini dan tiga PZEM-004T, lalu mengirim datanya lewat WiFi. PCB Rev A berukuran 100 × 100 mm sudah selesai didesain dan siap masuk tahap prototipe. Firmware 0.1.0 sudah bisa dikompilasi. Uji fisik belum dikerjakan.
+Alat ini memantau listrik 3 fasa sampai 150 A per fasa dengan satu ESP32-C3 SuperMini dan tiga PZEM-004T, lalu mengirim datanya lewat WiFi. PCB Rev B berukuran 100 × 100 mm sudah selesai didesain dan siap masuk tahap prototipe. Firmware 0.1.0 sudah bisa dikompilasi. Uji fisik belum dikerjakan.
 
 Papan bisa diputar dan tiap komponennya bisa diklik di [model 3D interaktif](index.html).
 
-![Tampilan 3D PCB Rev A](img/3d-mains.jpg)
+![Tampilan 3D PCB Rev B](img/3d-mains.jpg)
 
 Posisi komponen dan jalur di model ini berasal dari file KiCad. Bentuk komponennya ilustrasi, jadi jangan dipakai untuk mengukur kotak.
 
@@ -20,14 +22,14 @@ Panel 3 fasa 150 A perlu dipantau per fasa dari jarak jauh, termasuk saat salah 
 
 Pengguna utama adalah petugas NOC dan data center yang memantau beban, serta teknisi yang memasang alat di panel. Profil pengguna ini masih asumsi dan perlu dikonfirmasi.
 
-### Tujuan Rev A
+### Tujuan Rev B
 
 1. Mengukur tegangan, arus, daya, energi, frekuensi, dan faktor daya di tiap fasa sampai 150 A.
 2. Mengirim data ke dashboard lewat WiFi tanpa kabel data tambahan.
 3. Tetap hidup dan melaporkan saat fasa L1 hilang, jika input AUX 5 V terpasang.
 4. Memisahkan sisi 220/380 V dari sisi 5 V dengan jarak minimal 8 mm di PCB.
 
-### Di luar lingkup Rev A
+### Di luar lingkup Rev B
 
 - Memutus atau mengendalikan beban
 - Meter untuk transaksi atau tagihan resmi
@@ -51,7 +53,7 @@ Pengguna utama adalah petugas NOC dan data center yang memantau beban, serta tek
 
 ### Kebutuhan nonfungsional
 
-| ID | Kebutuhan | Target Rev A |
+| ID | Kebutuhan | Target Rev B |
 | --- | --- | --- |
 | N1 | Akurasi arus total (CT dan PZEM) | ±2% pada beban 30 sampai 150 A, dibanding tang ampere terkalibrasi |
 | N2 | Operasi terus-menerus | 7 hari tanpa restart |
@@ -135,7 +137,9 @@ Pada beban penuh 33 kW per fasa, register energi kembali ke nol setelah sekitar 
 | Lapisan | 2 layer, FR-4, tebal 1,6 mm |
 | Tembaga | 1 oz (usulan) |
 | Warna | Solder mask hitam, silkscreen putih (usulan) |
-| Lebar jalur | Mains 1,5 mm, daya 0,8 mm, sinyal 0,4 mm |
+| Lebar jalur | Mains 1,5 mm, daya 0,6 mm, sinyal 0,35 mm |
+| Clearance tembaga | Minimal 0,55 mm (terukur 0,552 mm) |
+| Lubang bor dan via | Minimal 0,8 mm, pad via 1,6 mm |
 | Jarak mains ke tegangan rendah | Minimal 8 mm |
 | Jarak antarfasa | Minimal 4 mm |
 | Jarak fasa ke netral | Minimal 2,5 mm |
@@ -145,7 +149,7 @@ Pada beban penuh 33 kW per fasa, register energi kembali ke nol setelah sekitar 
 
 ### Firmware
 
-Firmware 0.1.0 memenuhi F1 sampai F8 di tingkat kode dan sudah berhasil dikompilasi, tetapi belum diuji di perangkat. F9 dan F10 belum dikerjakan. Format data lengkap ada di [mqtt.md](mqtt.md).
+Firmware 0.1.1 memenuhi F1 sampai F8 di tingkat kode dan sudah berhasil dikompilasi, tetapi belum diuji di perangkat. F9 dan F10 belum dikerjakan. Format data lengkap ada di [mqtt.md](mqtt.md).
 
 - **Komunikasi PZEM:** Modbus RTU 9600 8N1. Alamat diatur satu per satu sebelum ketiga modul digabung.
 - **Topik MQTT:** `adji/power/<id-alat>/<l1|l2|l3|total>`, isi JSON.
@@ -190,7 +194,7 @@ Satu alat butuh 39 komponen di papan, ditambah modul dan bahan pemasangan di lua
 | R4, R5 | 2 | Resistor 10 kΩ | 1/4 W | Pitch 10,16 mm |
 | R6, R7 | 2 | Resistor 1 kΩ | 1/4 W | Pitch 10,16 mm |
 
-Nomor R2 memang tidak dipakai di Rev A.
+Nomor R2 memang tidak dipakai.
 
 ### D. Konektor dan tombol tegangan rendah
 
@@ -206,7 +210,7 @@ Nomor R2 memang tidak dipakai di Rev A.
 
 | Qty | Barang | Spesifikasi |
 | --- | --- | --- |
-| 1 | PCB Rev A | 100 × 100 mm, 2 layer |
+| 1 | PCB Fieldline PM3-150 Rev B | 100 × 100 mm, 2 layer |
 | 3 | PZEM-004T v3 100 A | Termasuk CT bawaan |
 | 3 | CT 200/5 A | Kelas 0,5 atau 1, lubang sesuai kabel beban |
 | 1 | MCB 3P+N 2 A | Kapasitas putus sesuai panel |
@@ -251,7 +255,7 @@ Mains baru disambungkan setelah langkah 1 sampai 4 lulus. PZEM baru merespons sa
 | --- | --- |
 | Koneksi PCB dibanding skematik | Sama, 110 titik sambungan |
 | Jalur belum tersambung | 0 |
-| Pelanggaran jarak di DRC | 0 |
+| Pelanggaran jarak di DRC | 0, pada clearance 0,55 mm |
 | ERC skematik | 0 error, 0 peringatan (KiCad 7) |
 | Uji logika firmware di PC | 25 pemeriksaan lulus |
 | Uji fisik dan kelistrikan | Belum dilakukan |
@@ -260,7 +264,7 @@ Mains baru disambungkan setelah langkah 1 sampai 4 lulus. PZEM baru merespons sa
 
 - [ ] Apakah AUX 5 V wajib dipasang di setiap lokasi?
 - [ ] MQTT broker dan dashboard mana yang dipakai?
-- [ ] Apakah RS485 masuk Rev A atau Rev B?
+- [ ] Apakah RS485 Modbus RTU masuk firmware 0.2?
 - [ ] Berapa target biaya dan jumlah unit?
 - [ ] Apakah produk akan dijual? Jika ya, kebutuhan sertifikasi perlu ditinjau lebih dulu.
 

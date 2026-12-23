@@ -1,5 +1,5 @@
 (kicad_sch (version 20230121) (generator eeschema) (uuid 3259d9f9-4993-5e66-9661-66e894b9c082) (paper "A3")
-(title_block (title "Monitoring 3 Fasa 150 A - ESP32-C3 + 3x PZEM") (date "2026-12-16") (rev "A") (comment 1 "PCB 100 x 100 mm, 2 layer, 1.6 mm"))
+(title_block (title "Arci Instruments Fieldline PM3-150 - 3-Phase Power Monitor") (date "2026-12-23") (rev "B") (comment 1 "PCB 100 x 100 mm, 2 layer, 1.6 mm"))
 (lib_symbols 
 (symbol "Connector:Screw_Terminal_01x04" 
     (pin_names 

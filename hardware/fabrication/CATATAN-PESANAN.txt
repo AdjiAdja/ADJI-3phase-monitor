@@ -1,0 +1,33 @@
+PESANAN CETAK PCB
+Arci Instruments Fieldline PM3-150, HW Rev B
+
+Ukuran            : 100 x 100 mm, sudut radius 3 mm
+Layer             : 2 (double layer)
+Bahan             : WAJIB FR-4 fiberglass, tebal 1,6 mm (papan bertegangan 220/380 V)
+Tembaga           : 1 oz (35 mikron)
+Masking           : hitam, dua sisi
+Teks (silkscreen) : putih, dua sisi
+
+ATURAN DESAIN
+Lebar jalur min   : 0,35 mm (sinyal), 0,6 mm (5 V), 1,5 mm (220/380 V)
+Clearance min     : 0,55 mm (terukur 0,552 mm)
+Lubang bor min    : 0,8 mm, termasuk via (via 0,8 mm, pad via 1,6 mm)
+Jarak 220 V ke 5 V: min 8 mm
+
+MIRROR
+File TIDAK di-mirror. Semua layer dilihat dari sisi atas.
+Logo Arci Instruments dan ADJI harus terbaca normal di sisi atas,
+dan terbaca normal juga di sisi bawah saat papan dibalik.
+Bandingkan dengan file 3D-sisi-atas.jpg dan 3D-sisi-bawah.jpg.
+
+PENTING
+- Via jangan ditutup masking. Via harus terbuka supaya bisa disolder.
+- Jangan menambah tembaga di area kosong sisi kiri (220/380 V) dan di garis pemisah.
+- 4 lubang baut 3,2 mm di sudut tidak dilapisi tembaga.
+- Garis tertipis logo 0,23 mm (sisi atas). Jika teks disablon, mohon cetak serapi mungkin.
+
+ISI
+gerber/                         : file utama untuk cetak (7 layer + 2 file bor)
+PM3-150-B-layout-skala-1-1.pdf  : tembaga atas, tembaga bawah, masking atas, masking bawah, teks atas, teks bawah
+PM3-150-B-skematik.pdf          : skematik
+3D-*.jpg                        : acuan hasil

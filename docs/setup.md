@@ -1,7 +1,7 @@
-# Panduan pemasangan
+# Panduan pemasangan Fieldline PM3-150
 
 > [!CAUTION]
-> Panel 220/380 V bisa mematikan. Pekerjaan di panel harus dilakukan atau diawasi teknisi listrik yang kompeten, dengan sumber listrik dimatikan dan dikunci. Papan ini adalah prototipe yang belum diuji secara fisik.
+> Panel 220/380 V bisa mematikan. Pekerjaan di panel harus dilakukan atau diawasi teknisi listrik yang kompeten, dengan sumber listrik dimatikan dan dikunci. HW Rev B adalah prototipe yang belum diuji secara fisik.
 
 ## 1. Unggah firmware
 

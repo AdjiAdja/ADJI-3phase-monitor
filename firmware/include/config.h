@@ -2,7 +2,8 @@
 #pragma once
 #include <stdint.h>
 
-#define FW_VERSION "0.1.0"
+#define FW_VERSION "0.1.1"
+#define PRODUCT "Fieldline PM3-150"
 
 // Pin sesuai PCB Rev A
 constexpr int PIN_PZEM_RX = 3;   // dari D3-D5 (wired-AND)

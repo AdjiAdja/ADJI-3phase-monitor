@@ -1,4 +1,4 @@
-// ADJI Monitoring 3 Fasa 150 A - ESP32-C3 SuperMini + 3x PZEM-004T v3
+// Arci Instruments Fieldline PM3-150 - ESP32-C3 SuperMini + 3x PZEM-004T v3
 #include <Adafruit_SSD1306.h>
 #include <Arduino.h>
 #include <Preferences.h>
@@ -219,7 +219,7 @@ static void mqttStep() {
 // ---------- Web ----------
 static bool allowed(bool write = false) {
   if (!web.authenticate("admin", cfg.admin.c_str())) {
-    web.requestAuthentication(DIGEST_AUTH, "ADJI Power");
+    web.requestAuthentication(DIGEST_AUTH, PRODUCT);
     return false;
   }
   if (write && web.header("X-Token") != token) {  // cegah permintaan dari situs lain

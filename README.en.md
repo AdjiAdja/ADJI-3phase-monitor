@@ -1,13 +1,13 @@
-<p align="center"><img src="docs/img/banner.png" alt="ADJI 3-Phase Power Monitor 150 A" width="100%"></p>
+<p align="center"><img src="docs/img/banner.png" alt="Arci Instruments Fieldline PM3-150" width="100%"></p>
 
 <p align="center"><a href="README.md">Bahasa Indonesia</a> · <b>English</b></p>
 
-A 220/380 V three-phase power monitor rated for **150 A per phase**, from schematic and PCB to firmware. One ESP32-C3 reads three PZEM-004T modules, shows the data on an OLED and a local web page, and publishes it over MQTT.
+**Arci Instruments Fieldline PM3-150** is a 220/380 V three-phase power monitor rated for **150 A per phase**, from schematic and PCB to firmware. One ESP32-C3 reads three PZEM-004T modules, shows the data on an OLED and a local web page, and publishes it over MQTT.
 
-<p align="center"><img src="docs/img/board-3d.gif" alt="Rev A board rotating" width="720"></p>
+<p align="center"><img src="docs/img/board-3d.gif" alt="Fieldline PM3-150 Rev B board rotating" width="720"></p>
 
 > [!CAUTION]
-> This project handles 220/380 V mains. Rev A is a prototype that has **not been physically tested**. It is not a protection device or a billing meter.
+> This project handles 220/380 V mains. HW Rev B is a prototype that has **not been physically tested**. It is not a protection device or a billing meter.
 
 ## Features
 
@@ -42,7 +42,7 @@ Join the `ADJI-<device-id>` WiFi network (the password appears on the OLED) and 
 
 ## Status
 
-Done: schematic (ERC 0 errors), 2-layer PCB (0 DRC clearance violations), firmware 0.1.0 (compiles, 25 logic checks pass).
+Done: schematic (ERC 0 errors), 2-layer PCB Rev B (0.55 mm clearance, 0.8 mm minimum drill, 0 DRC violations), firmware 0.1.1 (compiles, 25 logic checks pass). A two-page [datasheet](docs/datasheet-PM3-150.pdf) is in `docs`.
 
 Next: assembly and 5 V bring-up, mains testing and calibration, Grafana dashboard, RS485 Modbus RTU, OTA updates and MQTT over TLS.
 

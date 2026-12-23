@@ -1,6 +1,6 @@
 #pragma once
 #include <pgmspace.h>
-static const char PAGE[] PROGMEM = R"HTML(<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADJI Power</title><style>
+static const char PAGE[] PROGMEM = R"HTML(<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fieldline PM3-150</title><style>
 :root{color-scheme:light dark;--b:light-dark(#fff,#0d0d0d);--f:light-dark(#0d0d0d,#f3f3f1);--s:light-dark(#5b5b58,#a8a8a3);--l:light-dark(#d5d5d1,#333);--r:light-dark(#b3261e,#ff8a7d)}
 *{box-sizing:border-box}body{margin:0 auto;max-width:980px;padding:20px 16px 48px;background:var(--b);color:var(--f);font:16px/1.5 system-ui,sans-serif}
 h1{font-size:24px;margin:0}h2{font-size:18px;margin:36px 0 8px}#st{color:var(--s);margin:2px 0 20px}
@@ -8,7 +8,7 @@ h1{font-size:24px;margin:0}h2{font-size:18px;margin:36px 0 8px}#st{color:var(--s
 section.al{border-color:var(--r)}section b{font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}section p{margin:4px 0;color:var(--s);font-variant-numeric:tabular-nums}.w{color:var(--r)!important;font-weight:600}
 form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end}label{font-size:14px;color:var(--s);display:grid;gap:4px}
 input,select,button{font:inherit;min-height:44px;padding:8px 10px;border:1px solid var(--l);border-radius:4px;background:transparent;color:var(--f);width:100%}select{background:var(--b)}button{background:var(--f);color:var(--b);cursor:pointer}small{color:var(--s)}#msg{min-height:24px;margin:12px 0}
-</style></head><body><h1>ADJI Power</h1><div id="st">Memuat…</div><div id="ph"></div>
+</style></head><body><h1>Fieldline PM3-150</h1><div id="st">Memuat…</div><div id="ph"></div>
 <h2>Pengaturan</h2><form id="cfg">
 <label>WiFi SSID<input name="ssid" maxlength="32"></label><label>Password WiFi<input name="wpass" type="password" maxlength="63" placeholder="kosong = tidak diubah" autocomplete="new-password"></label>
 <label>ID alat (a-z, 0-9, -)<input name="id" maxlength="24"></label><label>Alamat broker MQTT<input name="host" maxlength="63"></label><label>Port MQTT<input name="port" type="number" min="1" max="65535"></label>

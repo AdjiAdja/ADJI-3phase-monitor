@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/img/banner.png" alt="ADJI 3-Phase Power Monitor 150 A" width="100%"></p>
+<p align="center"><img src="docs/img/banner.png" alt="Arci Instruments Fieldline PM3-150, Three-Phase Power Monitor 150 A" width="100%"></p>
 
 <p align="center">
   <a href="../../actions/workflows/ci.yml"><img src="../../actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -10,12 +10,12 @@
 
 <p align="center"><b>Bahasa Indonesia</b> · <a href="README.en.md">English</a></p>
 
-Monitor listrik 3 fasa 220/380 V sampai **150 A per fasa**, dari skematik dan PCB sampai firmware. Satu ESP32-C3 membaca tiga PZEM-004T, menampilkan datanya di OLED dan halaman web, lalu mengirimnya lewat MQTT.
+**Arci Instruments Fieldline PM3-150** adalah monitor listrik 3 fasa 220/380 V sampai **150 A per fasa**, dari skematik dan PCB sampai firmware. Satu ESP32-C3 membaca tiga PZEM-004T, menampilkan datanya di OLED dan halaman web, lalu mengirimnya lewat MQTT.
 
-<p align="center"><img src="docs/img/board-3d.gif" alt="PCB Rev A berputar" width="720"></p>
+<p align="center"><img src="docs/img/board-3d.gif" alt="PCB Fieldline PM3-150 Rev B berputar" width="720"></p>
 
 > [!CAUTION]
-> Proyek ini bekerja dengan tegangan 220/380 V. Rev A adalah prototipe yang **belum diuji secara fisik** dan bukan alat proteksi atau meter tagihan. Baca [panduan pemasangan](docs/setup.md) sebelum merakit.
+> Proyek ini bekerja dengan tegangan 220/380 V. HW Rev B adalah prototipe yang **belum diuji secara fisik** dan bukan alat proteksi atau meter tagihan. Baca [panduan pemasangan](docs/setup.md) sebelum merakit.
 
 ## Fitur
 
@@ -36,7 +36,7 @@ PZEM-004T hanya mampu 100 A. Karena itu arus diturunkan dua kali: CT 200/5 A mem
 flowchart LR
   P["Panel 3 fasa<br>220/380 V, 150 A"] -->|arus| CT["3× CT 200/5 A<br>4 lilitan"] --> Z["3× PZEM-004T<br>alamat 1, 2, 3"]
   P -->|MCB 2 A| F
-  subgraph PCB["PCB Rev A"]
+  subgraph PCB["PCB Fieldline PM3-150"]
     F["Fuse + varistor"] --> S["HLK-PM01<br>5 V"] --> E["ESP32-C3"]
     I["Antarmuka bus<br>3,3 V ↔ 5 V"] <--> E
   end
@@ -62,23 +62,38 @@ Sambungkan HP ke WiFi `ADJI-<id-alat>` (password tampil di OLED), lalu buka `htt
 | Folder | Isi |
 | --- | --- |
 | [`hardware/kicad`](hardware/kicad) | Project KiCad 7 atau lebih baru |
-| [`hardware/fabrication`](hardware/fabrication) | Gerber siap kirim ke pabrik |
-| [`hardware/schematic-rev-a.pdf`](hardware/schematic-rev-a.pdf) | Skematik |
+| [`hardware/fabrication`](hardware/fabrication) | Paket produksi Rev B: Gerber, bor, layout 1:1, gambar 3D, catatan pesanan |
+| [`hardware/schematic-rev-b.pdf`](hardware/schematic-rev-b.pdf) | Skematik |
 | [`hardware/bom.csv`](hardware/bom.csv) | Daftar komponen |
 | [`firmware`](firmware) | Firmware PlatformIO dan uji logikanya |
-| [`docs`](docs) | [Pemasangan](docs/setup.md), [format MQTT](docs/mqtt.md), [PRD dan spesifikasi](docs/prd.md), model 3D interaktif |
+| [`docs`](docs) | Dokumen proyek, lihat tabel di bawah |
+
+## Dokumen
+
+| Dokumen | Isi |
+| --- | --- |
+| [Datasheet](docs/datasheet-PM3-150.pdf) | Spesifikasi, dimensi, dan konektor dalam 2 halaman |
+| [PRD dan spesifikasi teknis](docs/prd.md) | Kebutuhan produk, arsitektur, pin, BOM, risiko |
+| [Aturan desain](docs/design-rules.md) | Hasil ERC, DRC, clearance, dan isolasi |
+| [Produksi dan perakitan](docs/fabrication.md) | Pesanan ke vendor dan urutan merakit |
+| [Prosedur pengujian](docs/test-procedure.md) | Lembar uji per unit, dari papan kosong sampai 3 fasa |
+| [Pemasangan](docs/setup.md) | Firmware, alamat PZEM, CT, kalibrasi |
+| [Format MQTT](docs/mqtt.md) | Topik dan isi data |
+| [Sistem penamaan](docs/naming.md) | Pola nama produk dan usulan nama proyek lain |
+| [Catatan rilis](CHANGELOG.md) | Perubahan per revisi |
+| [Model 3D](docs/index.html) | Bisa diputar, buka lewat GitHub Pages |
 
 ## Status
 
 - [x] Skematik, ERC 0 error
-- [x] PCB 2 layer, 0 pelanggaran jarak di DRC
-- [x] Firmware 0.1.0 terkompilasi, 25 uji logika lulus
+- [x] PCB 2 layer Rev B, clearance 0,55 mm, lubang min 0,8 mm, 0 pelanggaran DRC
+- [x] Firmware 0.1.1 terkompilasi, 25 uji logika lulus
 - [ ] Rakit dan uji sisi 5 V
 - [ ] Uji di 220/380 V dan kalibrasi arus
 - [ ] Dashboard Grafana
 - [ ] RS485 Modbus RTU, pembaruan firmware lewat jaringan, MQTT dengan TLS
 
-<p align="center"><img src="docs/img/3d-mains.jpg" alt="Sisi terminal mains" width="49%"> <img src="docs/img/3d-esp32.jpg" alt="Sisi ESP32-C3" width="49%"></p>
+<p align="center"><img src="docs/img/3d-mains.jpg" alt="Sisi terminal mains" width="49%"> <img src="docs/img/pcb-bottom.jpg" alt="Sisi bawah PCB" width="49%"></p>
 
 Bentuk komponen di gambar 3D adalah ilustrasi. Posisi komponen, jalur, dan ukuran papan berasal dari file KiCad.
 
